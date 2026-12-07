@@ -2,17 +2,14 @@ const express = require('express');
 const app = express();
 const PORT = 3000;
 
-// Agar server bisa membaca request body berformat JSON
 app.use(express.json());
 
-// Penyimpanan data sementara di memori RAM (In-Memory Array)
 let students = [
   { id: 1, name: 'Amalie', class: 'XI RPL 1' },
   { id: 2, name: 'Keysha', class: 'XI RPL 2' }
 ];
 let nextId = 3;
 
-// Route utama (Health Check)
 app.get('/', (req, res) => {
   res.status(200).json({
     status: 'OK',
@@ -21,7 +18,6 @@ app.get('/', (req, res) => {
   });
 });
 
-// 1. READ ALL: Ambil seluruh data siswa
 app.get('/api/students', (req, res) => {
   res.status(200).json({
     message: 'Berhasil mengambil data siswa',
@@ -29,7 +25,6 @@ app.get('/api/students', (req, res) => {
   });
 });
 
-// 2. READ ONE: Ambil 1 siswa berdasarkan ID
 app.get('/api/students/:id', (req, res) => {
   const id = parseInt(req.params.id);
   const student = students.find(s => s.id === id);
@@ -40,7 +35,6 @@ app.get('/api/students/:id', (req, res) => {
   res.status(200).json({ data: student });
 });
 
-// 3. CREATE: Tambah siswa baru
 app.post('/api/students', (req, res) => {
   const { name, class: studentClass } = req.body;
 
@@ -61,7 +55,6 @@ app.post('/api/students', (req, res) => {
   });
 });
 
-// 4. UPDATE: Ubah data siswa berdasarkan ID
 app.put('/api/students/:id', (req, res) => {
   const id = parseInt(req.params.id);
   const student = students.find(s => s.id === id);
@@ -84,7 +77,6 @@ app.put('/api/students/:id', (req, res) => {
   });
 });
 
-// 5. DELETE: Hapus data siswa berdasarkan ID
 app.delete('/api/students/:id', (req, res) => {
   const id = parseInt(req.params.id);
   const index = students.findIndex(s => s.id === id);
